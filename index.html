@@ -10,466 +10,164 @@
     <title>Kathy Sanchez | Researcher</title>
     <!-- Browser tab icon: Person by Kiki Rizky from https://thenounproject.com/browse/icons/term/person/ Noun Project, CC BY 3.0 -->
     <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <style>
-        :root {
-            --accent:       #455a6d;
-            --accent-light: #62829e;
-            --text:         #1a1a1a;
-            --muted:        #6b7280;
-            --bg:           #ffffff;
-            --bg-subtle:    #f9fafb;
-            --border:       #e5e7eb;
-            --width:        800px;
-            --nav-h:        58px;
-        }
-
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Arial, sans-serif;
-            font-size: 1rem;
-            line-height: 1.7;
-            color: var(--text);
-            background: var(--bg);
-        }
-
-        /* ── Navigation ── */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 200;
-            background: var(--bg);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-inner {
-            max-width: var(--width);
-            margin: 0 auto;
-            padding: 0 2rem;
-            height: var(--nav-h);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .nav-brand {
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.25rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            font-size: 0.78rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--muted);
-            text-decoration: none;
-            transition: color 0.15s;
-        }
-
-        .nav-links a:hover { color: var(--accent); }
-
-        /* Hamburger button — hidden on desktop */
-        .hamburger {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0.4rem;
-            color: var(--accent);
-            line-height: 0;
-        }
-
-        /* Mobile dropdown — inside nav so it inherits sticky positioning */
-        .mobile-menu {
-            display: none;
-            position: absolute;
-            top: var(--nav-h);
-            left: 0;
-            right: 0;
-            background: var(--bg);
-            border-bottom: 1px solid var(--border);
-            padding: 1.25rem 1.5rem 1.5rem;
-        }
-
-        .mobile-menu.open { display: block; }
-
-        .mobile-menu ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .mobile-menu a {
-            display: block;
-            padding: 0.75rem 0;
-            font-size: 0.875rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--muted);
-            text-decoration: none;
-        }
-
-        .mobile-menu a:hover { color: var(--accent); }
-
-        /* ── Page container ── */
-        .page {
-            max-width: var(--width);
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* ── Section eyebrow label ── */
-        .section-eyebrow {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--accent-light);
-            margin-bottom: 1.4rem;
-        }
-
-        /* ── Divider ── */
-        .divider {
-            border: none;
-            border-top: 1px solid var(--border);
-        }
-
-        /* Account for sticky nav when scrolling to a section */
-        section[id] {
-            scroll-margin-top: var(--nav-h);
-        }
-
-        /* ── About ── */
-        .about {
-            padding-top: 4.5rem;
-            padding-bottom: 5rem;
-        }
-
-        .about-layout {
-            display: flex;
-            gap: 3.5rem;
-            align-items: flex-start;
-        }
-
-        .about-copy { flex: 1; }
-
-        .about-copy p {
-            color: var(--muted);
-            font-size: 0.975rem;
-            margin-bottom: 0.9rem;
-        }
-
-        .about-copy p:last-child { margin-bottom: 0; }
-
-        .about-copy a {
-            color: var(--accent);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            text-decoration-color: var(--border);
-            transition: text-decoration-color 0.15s;
-        }
-
-        .about-copy a:hover { text-decoration-color: var(--accent); }
-
-        .about-photo { flex-shrink: 0; }
-
-        .about-photo img {
-            display: block;
-            width: 155px;
-            height: 155px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-
-        /* ── Contact ── */
-        .contact {
-            padding-top: 4rem;
-            padding-bottom: 4rem;
-        }
-
-        .contact p {
-            color: var(--muted);
-            font-size: 0.975rem;
-        }
-
-        .contact a {
-            color: var(--accent);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            text-decoration-color: var(--border);
-            transition: text-decoration-color 0.15s;
-        }
-
-        .contact a:hover { text-decoration-color: var(--accent); }
-
-        /* ── Projects ── */
-        .projects {
-            padding-top: 4rem;
-            padding-bottom: 10rem;
-        }
-
-        .projects-intro {
-            color: var(--muted);
-            font-size: 0.975rem;
-            margin-bottom: 2rem;
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
-        .project-card {
-            padding: 2.25rem;
-            min-height: 160px;
-            cursor: pointer;
-            transition: background 0.12s;
-            border-radius: 4px;
-        }
-
-        .project-card:hover { background: var(--bg-subtle); }
-
-        .project-card h3 {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--accent);
-            margin-bottom: 0.45rem;
-        }
-
-        .project-card p {
-            font-size: 0.84rem;
-            color: var(--muted);
-            line-height: 1.55;
-            margin: 0;
-        }
-
-        /* ── Popup ── */
-        .overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.45);
-            z-index: 999;
-        }
-
-        .popup {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 92%;
-            max-width: 600px;
-            max-height: 88vh;
-            overflow-y: auto;
-            background: var(--bg);
-            border-radius: 6px;
-            padding: 2rem;
-            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
-            z-index: 1000;
-        }
-
-        .popup img {
-            display: block;
-            width: 100%;
-            height: auto;
-            border-radius: 4px;
-            margin-bottom: 1.25rem;
-        }
-
-        .popup h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--accent);
-            margin-bottom: 0.75rem;
-        }
-
-        .popup p {
-            font-size: 0.875rem;
-            color: var(--muted);
-            margin-bottom: 0.5rem;
-        }
-
-        .popup a {
-            color: var(--accent);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        .popup a:hover { opacity: 0.75; }
-
-        .popup-close {
-            position: absolute;
-            top: 1rem;
-            right: 1.25rem;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            color: var(--muted);
-            cursor: pointer;
-            line-height: 1;
-            padding: 0.2rem;
-        }
-
-        .popup-close:hover { color: var(--text); }
-
-        /* ── Footer ── */
-        footer {
-            background: var(--bg-subtle);
-            border-top: 1px solid var(--border);
-            padding: 2rem;
-        }
-
-        .footer-icons {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.75rem;
-        }
-
-        .footer-icons a {
-            display: inline-flex;
-            align-items: center;
-            color: var(--muted);
-            text-decoration: none;
-            transition: color 0.15s;
-        }
-
-        .footer-icons a:hover { color: var(--accent); }
-
-        .footer-icons svg {
-            display: block;
-            width: 19px;
-            height: 19px;
-            fill: currentColor;
-        }
-
-        /* ── Mobile ── */
-        @media (max-width: 640px) {
-            .nav-links  { display: none; }
-            .hamburger  { display: block; }
-            .nav-inner  { padding: 0 1.5rem; }
-
-            .page { padding: 0 1.5rem; }
-
-            .about { padding-top: 3rem; padding-bottom: 3rem; }
-            .about-layout {
-                flex-direction: column;
-                gap: 1.75rem;
-            }
-            .about-photo img {
-                width: 110px;
-                height: 110px;
-            }
-
-            .contact  { padding-top: 3rem; padding-bottom: 3rem; }
-            .projects { padding-top: 3rem; padding-bottom: 5rem; }
-
-            .project-grid { grid-template-columns: 1fr; gap: 0.75rem; }
-
-            .project-card { padding: 1.75rem; min-height: 0; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-inner">
-            <a href="#" class="nav-brand">Kathy Sanchez</a>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="https://github.com/kathysanchez/kathysanchez/blob/main/CLICK_HERE_Sanchez_CV.md" target="_blank">CV</a></li>
-            </ul>
-            <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-                <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <line x1="2" y1="5"  x2="20" y2="5"/>
-                    <line x1="2" y1="11" x2="20" y2="11"/>
-                    <line x1="2" y1="17" x2="20" y2="17"/>
-                </svg>
-            </button>
-        </div>
-        <div class="mobile-menu" id="mobile-menu">
+    <header class="site-header">
+        <nav class="wrap" aria-label="Main">
+            <a href="#top" class="brand">Kathy Sanchez</a>
             <ul>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#publications">Publications</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="https://github.com/kathysanchez/kathysanchez/blob/main/CLICK_HERE_Sanchez_CV.md" target="_blank">CV</a></li>
             </ul>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-    <!-- Main content -->
-    <main>
+    <main id="top">
 
-        <!-- About -->
-        <section id="about" class="about page">
-            <h2 class="section-eyebrow">About</h2>
-            <div class="about-layout">
-                <div class="about-copy">
-                    <p>I'm a researcher and data analyst. My interests include government data systems, transparency, weapons, economic mobility, tech, occupational regulation and administrative regulation. Much of my research has focused on seizures and forfeitures, and my work has been cited by Justice Gorsuch, ProPublica, USA Today and other outlets.</p>
-                    <p>I specialize in managing data processes and translating research into clear, actionable language. I've worked for Maryland's sentencing commission and at the <a href="https://ij.org/" target="_blank">Institute for Justice</a>. Most recently, I worked at the Free State Foundation.</p>
-                    <p>I live in Baltimore, MD. Things I love include playing with my pit bull mix, fitness, heavy metal, a great bargain like hosting this website on GitHub Pages for "free" and various hobby projects like making this site.</p>
+        <!-- Hero -->
+        <section class="hero wrap">
+            <div>
+                <h1>Kathy Sanchez</h1>
+                <p class="pitch">I turn messy government data into research people can use.</p>
+                <p class="role">Researcher and data analyst in Baltimore, working on criminal justice, forfeiture, firearms and regulation.</p>
+                <div class="actions">
+                    <a class="button" href="Kathy_Sanchez_CV.pdf" target="_blank">Read my CV</a>
+                    <a class="button button-quiet" href="#contact">Get in touch</a>
                 </div>
-                <div class="about-photo">
-                    <img src="pic.jpg" alt="Headshot of Kathy Sanchez">
-                </div>
+            </div>
+            <img src="pic.jpg" alt="Headshot of Kathy Sanchez">
+        </section>
+
+        <!-- Citations -->
+        <section class="cited" aria-label="Where my work has been cited">
+            <div class="wrap">
+                <p>Work cited by</p>
+                <ul>
+                    <li><a href="https://www.law.cornell.edu/supremecourt/text/22-585" title="Concurring opinion in Culley v. Marshall (2024)" target="_blank" rel="noopener noreferrer">Justice Gorsuch</a></li>
+                    <li><a href="https://www.propublica.org/article/police-say-seizing-property-without-trial-helps-keep-crime-down-a-new-study-shows-theyre-wrong" target="_blank" rel="noopener noreferrer">ProPublica</a></li>
+                    <!-- TODO: link to the USA Today article -->
+                    <li>USA Today</li>
+                </ul>
             </div>
         </section>
 
-        <div class="page"><hr class="divider"></div>
+        <!-- Work -->
+        <section id="work" class="section wrap">
+            <h2>Selected work</h2>
 
-        <!-- Contact -->
-        <section id="contact" class="contact page">
-            <h2 class="section-eyebrow">Contact</h2>
-            <p>Please message me on <a href="https://www.linkedin.com/in/kathy-sanchez-/" target="_blank" rel="noopener noreferrer">LinkedIn</a> or <a href="https://x.com/gkathysanchez" target="_blank" rel="noopener noreferrer">X</a> to see how I can help with your short or long term projects or just to shoot ideas.</p>
-        </section>
+            <article class="feature">
+                <a class="figure" href="https://github.com/kathysanchez/atf/blob/main/ATF_Inspection_Figures.pdf" target="_blank" rel="noopener noreferrer">
+                    <img src="img/atf-inspections.png" alt="Line chart of monthly ATF inspections by year, October 2021 through 2024, peaking in September 2024">
+                </a>
+                <div>
+                    <h3>ATF inspections of gun sellers topped 1,000 in September 2024</h3>
+                    <p>The Bureau of Alcohol, Tobacco, Firearms and Explosives ramped up its inspections of licensed firearm sellers after the White House announced its "zero tolerance" policy in 2021. I cleaned and charted the agency’s inspection data to see how far the increase went.</p>
+                    <p class="links"><a href="https://github.com/kathysanchez/atf/blob/main/ATF_Inspection_Figures.pdf" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+                    <p class="meta">Python, Pandas, Matplotlib, Seaborn and Quarto. Updated January 2025.</p>
+                </div>
+            </article>
 
-        <div class="page"><hr class="divider"></div>
+            <div class="projects">
+                <article>
+                    <a class="figure" href="https://counciloncj.org/womens-justice-by-the-numbers/" target="_blank" rel="noopener noreferrer">
+                        <img src="img/womens-justice.png" alt="Line chart of women’s state and federal imprisonment rates for White, Black and Hispanic women, 2000 to 2022">
+                    </a>
+                    <h3>Black women’s imprisonment rate fell by about <span style="white-space:nowrap">two-thirds</span> from 2000 to 2022</h3>
+                    <p>One of a series of charts I made for the Council on Criminal Justice to inform its Women’s Justice Commission, launched in July 2024.</p>
+                    <p class="links"><a href="https://counciloncj.org/womens-justice-by-the-numbers/" target="_blank" rel="noopener noreferrer">Read the report</a></p>
+                    <p class="meta">Infogram. Completed July 2024.</p>
+                </article>
 
-        <!-- Projects -->
-        <section id="projects" class="projects page">
-            <h2 class="section-eyebrow">Projects</h2>
-            <p class="projects-intro">Some professional and hobby projects.</p>
-            <div class="project-grid">
-                <div class="project-card" data-project="project4">
+                <article>
+                    <a class="figure" href="https://baltimore-weapon-arrests.onrender.com/" title="The app may take five minutes to load" target="_blank" rel="noopener noreferrer">
+                        <img src="img/baltimore-map.png" alt="Map of central Baltimore with a dot for each incident">
+                    </a>
                     <h3>Mapped Arrests in Baltimore</h3>
                     <p>Map using Baltimore Police Department arrest data related to weapons incidents.</p>
+                    <p>This is a mapping project in the works about weapon and firearm incidents reported in the city over 911 calls. This will be a dashboard.</p>
+                    <p class="links"><a href="https://baltimore-weapon-arrests.onrender.com/" title="The app may take five minutes to load" target="_blank" rel="noopener noreferrer">Open the dashboard</a> <a href="https://github.com/kathysanchez/bpd" target="_blank" rel="noopener noreferrer">See the code</a></p>
+                    <p class="meta">Python, Pandas, Plotly, Dash and Render. Updated July 2026.</p>
+                </article>
+
+                <article>
+                    <a class="figure" href="https://github.com/kathysanchez/atf/blob/main/trace_scraper.py" target="_blank" rel="noopener noreferrer">
+                        <img class="cover" src="growtika-9WnjxT1NCoY-unsplash.jpg" alt="Image of code">
+                    </a>
+                    <h3>More than 10,000 rows of gun trace data, scraped into one dataset</h3>
+                    <p>The ATF publishes gun traces state by state on its website. This script collects and cleans them, including the top firearm types and calibers recovered in each state for 2020 through 2024.</p>
+                    <p class="links"><a href="https://github.com/kathysanchez/atf/tree/main/output/scraped_data.csv" target="_blank" rel="noopener noreferrer">Get the data</a> <a href="https://github.com/kathysanchez/atf/blob/main/trace_scraper.py" target="_blank" rel="noopener noreferrer">See the code</a></p>
+                    <p class="meta">Python, Pandas, BeautifulSoup and Requests. Updated February 2025.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Publications -->
+        <section id="publications" class="section ruled wrap">
+            <h2>Publications</h2>
+            <div class="lead-pub">
+                <h3><a href="https://ij.org/report/policing-for-profit-3/" target="_blank" rel="noopener noreferrer">Policing for Profit: The Abuse of Civil Asset Forfeiture</a></h3>
+                <p>Third edition, Institute for Justice, 2020. With Lisa Knepper, Jennifer McDonald and Elyse Smith Pohl.</p>
+                <p>Cited in Justice Gorsuch’s concurrence in <cite>Culley v. Marshall</cite>, the Supreme Court’s 2024 civil forfeiture case.</p>
+            </div>
+            <ul class="rows">
+                <li>
+                    <span class="year">2026</span>
+                    <div><a href="https://freestatefoundation.org/wp-content/uploads/2026/12/Congress-Needs-to-Rethink-the-Entire-USF-Program-as-the-Tax-Rate-Approaches-50-120826.pdf" target="_blank" rel="noopener noreferrer">Congress Needs to Rethink the Entire USF Program as the Tax Rate Approaches 50%</a><p>Free State Foundation</p></div>
+                </li>
+                <li>
+                    <span class="year">2022</span>
+                    <div><a href="https://ij.org/report/too-many-licenses/" target="_blank" rel="noopener noreferrer">Too Many Licenses? Government Sunrise Reviews Cast Doubt on Barriers to Work</a><p>Institute for Justice</p></div>
+                </li>
+                <li>
+                    <span class="year">2022</span>
+                    <div><a href="https://reason.com/2022/05/10/irs-stole-money-and-hid-the-details-for-years/" target="_blank" rel="noopener noreferrer">IRS Stole Money and Hid the Details for Years</a><p>Op-ed, Reason</p></div>
+                </li>
+                <li>
+                    <span class="year">2021</span>
+                    <div><a href="https://www.chicagotribune.com/2021/09/27/op-ed-mayor-lightfoots-civil-forfeiture-proposal-encourages-policing-for-profit-not-reducing-violent-crime/" target="_blank" rel="noopener noreferrer">Mayor Lightfoot’s Civil Forfeiture Proposal Encourages Policing for Profit, Not Reducing Violent Crime</a><p>Op-ed, Chicago Tribune</p></div>
+                </li>
+            </ul>
+            <p class="links"><a href="Kathy_Sanchez_CV.pdf" target="_blank">See the full list in my CV</a></p>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section ruled wrap">
+            <h2>About</h2>
+            <div class="about">
+                <div class="bio">
+                    <p>I specialize in managing data processes and translating research into clear, actionable language. Much of my research has focused on seizures and forfeitures. I also work on government transparency, weapons, economic mobility, tech, and occupational and administrative regulation.</p>
+                    <p>Most recently, I worked at the Free State Foundation.</p>
+                    <p>I live in Baltimore with my pit bull mix. Off the clock, it’s fitness, heavy metal, hobby projects and the pursuit of a great bargain.</p>
                 </div>
-                <div class="project-card" data-project="project3">
-                    <h3>Scraper for the ATF Website</h3>
-                    <p>Annual, state-level gun trace data from the Bureau of Alcohol, Tobacco, Firearms and Explosives website.</p>
-                </div>
-                <div class="project-card" data-project="project1">
-                    <h3>Firearm Seller Inspections</h3>
-                    <p>Inspections of licensed firearm sellers since the Biden White House started its "zero tolerance" policy.</p>
-                </div>
-                <div class="project-card" data-project="project2">
-                    <h3>Women's Justice: By the Numbers</h3>
-                    <p>A series of charts for the Council on Criminal Justice and its Women's Justice Commission.</p>
+                <ul class="rows">
+                    <li><span class="year">2025–present</span><div><strong>Independent researcher</strong><p>Self-employed</p></div></li>
+                    <li><span class="year">2024–2025</span><div><strong>Research Specialist</strong><p>Council on Criminal Justice</p></div></li>
+                    <li><span class="year">2023</span><div><strong>Faculty Specialist Research Analyst</strong><p>Maryland Commission on Criminal Sentencing Policy, University of Maryland</p></div></li>
+                    <li><span class="year">2016–2022</span><div><strong>Researcher</strong><p>Institute for Justice</p></div></li>
+                    <li><span class="year">2015–2016</span><div><strong>Deputy Clerk</strong><p>Wake County Clerk of Criminal Court, North Carolina</p></div></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact">
+            <div class="wrap">
+                <h2>Have data that needs making sense of?</h2>
+                <p>I take on short- and long-term projects. Message me on LinkedIn or X.</p>
+                <!-- TODO: add an email address here if you want one public -->
+                <div class="actions">
+                    <a class="button" href="https://www.linkedin.com/in/kathy-sanchez-/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
+                    <a class="button button-quiet" href="https://x.com/gkathysanchez" target="_blank" rel="noopener noreferrer">Find me on X</a>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-icons">
             <a href="https://www.linkedin.com/in/kathy-sanchez-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
@@ -486,106 +184,5 @@
             </a>
         </div>
     </footer>
-
-    <!-- Overlay + Popup -->
-    <div class="overlay" id="overlay"></div>
-    <div class="popup" id="popup">
-        <button class="popup-close" id="popup-close" aria-label="Close">&times;</button>
-        <div id="popup-content"></div>
-    </div>
-
-    <script>
-        // ── Hamburger ──
-        const hamburger  = document.getElementById('hamburger');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        hamburger.addEventListener('click', () => {
-            const isOpen = mobileMenu.classList.toggle('open');
-            hamburger.setAttribute('aria-expanded', isOpen);
-        });
-
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('open');
-                hamburger.setAttribute('aria-expanded', 'false');
-            });
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
-                mobileMenu.classList.remove('open');
-                hamburger.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        // ── Project popups ──
-        const popup       = document.getElementById('popup');
-        const overlay     = document.getElementById('overlay');
-        const popupClose  = document.getElementById('popup-close');
-        const popupContent = document.getElementById('popup-content');
-
-        const projectData = {
-            project4: `
-                <a href="https://baltimore-weapon-arrests.onrender.com/" title="The app may take five minutes to load" target="_blank" rel="noopener noreferrer">
-                    <img src="Baltimore_map.png" alt="Image of map">
-                </a>
-                <h3>Mapped Weapons Incidents in the Baltimore Harbor</h3>
-                <p>This is a mapping project in the works about weapon and firearm incidents reported in the city over 911 calls.</p>
-                <p>Outputs: This will be a <a href="https://baltimore-weapon-arrests.onrender.com/" title="The app may take five minutes to load" target="_blank" rel="noopener noreferrer">dashboard</a>.</p>
-                <p>Tools: Python, Pandas, Plotly, Dash and Render.</p>
-                <p>Last Updated: July 2026. See GitHub <a href="https://github.com/kathysanchez/bpd" title="Go to the code on GitHub" target="_blank" rel="noopener noreferrer">repo</a>.</p>
-            `,
-            project3: `
-                <a href="https://github.com/kathysanchez/atf/blob/main/trace_scraper.py" title="Go to the web scraper code on GitHub" target="_blank" rel="noopener noreferrer">
-                    <img src="growtika-9WnjxT1NCoY-unsplash.jpg" alt="Image of code">
-                </a>
-                <h3>ATF Web Scraper</h3>
-                <p>This is a web scraping and cleaning script. The Bureau of Alcohol, Tobacco, Firearms and Explosives has gun trace data publicly available on its website, including top types of firearms and calibers recovered in each state for 2020 through 2024.</p>
-                <p>Outputs: A panel <a href="https://github.com/kathysanchez/atf/tree/main/output/scraped_data.csv" title="Go to the data on GitHub" target="_blank" rel="noopener noreferrer">dataset</a>.</p>
-                <p>Tools: Python, Pandas, BeautifulSoup and Requests.</p>
-                <p>Last Updated: February 2025.</p>
-            `,
-            project1: `
-                <a href="https://github.com/kathysanchez/atf/tree/main/ATF_Inspection_Figures.pdf" title="Go to the main report on GitHub" target="_blank" rel="noopener noreferrer">
-                    <img src="ATF_screenshot1.png" alt="Graph">
-                </a>
-                <h3>Firearm Seller Inspections</h3>
-                <p>This is a wrangling, exploratory analysis and visualization project that examines inspection data. The Bureau of Alcohol, Tobacco, Firearms and Explosives significantly ramped up its inspections of licensed firearm sellers after the White House announced its "zero tolerance" policy in 2021.</p>
-                <p>Outputs: A <a href="https://github.com/kathysanchez/atf/blob/main/ATF_Inspection_Figures.pdf" title="Go to the main report on GitHub" target="_blank" rel="noopener noreferrer">PDF report</a> of figures and a descriptive stats Excel file.</p>
-                <p>Tools: Python, Pandas, Matplotlib & Seaborn and Quarto.</p>
-                <p>Last Updated: January 2025.</p>
-            `,
-            project2: `
-                <a href="https://counciloncj.org/womens-justice-by-the-numbers/" title="Go to the main report" target="_blank" rel="noopener noreferrer">
-                    <img src="WBTN-2024.png" alt="Image from CCJ report">
-                </a>
-                <h3>Women's Justice: By the Numbers</h3>
-                <p>A series of charts for the Council on Criminal Justice to inform the Women's Justice Commission, a Council project launched in July 2024.</p>
-                <p>Outputs: A Council <a href="https://counciloncj.org/womens-justice-by-the-numbers/" title="Go to the main report on GitHub" target="_blank" rel="noopener noreferrer">report</a>.</p>
-                <p>Tools: Infogram.</p>
-                <p>Completed: July 2024.</p>
-            `
-        };
-
-        document.querySelectorAll('.project-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const id = card.getAttribute('data-project');
-                if (projectData[id]) {
-                    popupContent.innerHTML = projectData[id];
-                    popup.style.display   = 'block';
-                    overlay.style.display = 'block';
-                }
-            });
-        });
-
-        function closePopup() {
-            popup.style.display   = 'none';
-            overlay.style.display = 'none';
-        }
-
-        popupClose.addEventListener('click', closePopup);
-        overlay.addEventListener('click', closePopup);
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePopup(); });
-    </script>
 </body>
 </html>
