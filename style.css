@@ -147,6 +147,7 @@ footer { padding: 1.5rem; }
     .site-header ul { width: 100%; justify-content: space-between; }
     .site-header .brand { padding-block: 0.2rem 0; }
     .hero { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .role br { display: none; }
     .hero img { order: -1; width: 96px; }
     .rows li { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
 }
