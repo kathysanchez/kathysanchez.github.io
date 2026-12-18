@@ -1,4 +1,4 @@
-// Highlight the nav link for the section in view (styled on mobile only).
+// Highlight the nav link for the section in view.
 (function () {
     var links = Array.prototype.slice.call(document.querySelectorAll('.site-header a[href^="#"]:not(.brand)'));
     var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
