@@ -22,8 +22,8 @@
     --paper:  #f1f3f5;
     --ink:    #22272c;
     --soft:   #555e67;
-    --blue:   #28526f;
-    --rust:   #a43e1b;
+    --blue:   #455a6d;
+    --rust:   #832e12;
     --rule:   #cbd1d7;
     --serif:  "Newsreader", Georgia, serif;
     --sans:   "Public Sans", "Segoe UI", system-ui, sans-serif;
@@ -71,10 +71,8 @@ h2 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); letter-spacing: -0.01em; }
 .role { color: var(--soft); margin-top: 1rem; max-width: 46ch; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-.button { display: inline-block; padding: 0.7rem 1.25rem; border: 1px solid var(--rust); background: var(--rust); color: #fff; font-weight: 600; font-size: 0.975rem; text-decoration: none; }
-.button:hover { color: #fff; background: #863114; border-color: #863114; }
-.button-quiet { background: transparent; border-color: var(--blue); color: var(--blue); }
-.button-quiet:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.button { display: inline-block; padding: 0.7rem 1.25rem; border: 1px solid var(--blue); background: transparent; color: var(--blue); font-weight: 600; font-size: 0.975rem; text-decoration: none; }
+.button:hover { color: #fff; background: var(--rust); border-color: var(--rust); }
 
 /* Citations */
 .cited { border-block: 1px solid var(--rule); }
