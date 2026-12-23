@@ -151,21 +151,40 @@
                     <li><span class="year">2025–present</span><div><strong>Research and Communications Specialist</strong><p>Free State Foundation</p></div></li>
                     <li><span class="year">2024–2025</span><div><strong>Research Specialist</strong><p>Council on Criminal Justice</p></div></li>
                     <li><span class="year">2023</span><div><strong>Research Analyst, Faculty</strong><p>University of Maryland, College Park</p></div></li>
-                    <li><span class="year">2016–2022</span><div><strong>Researcher</strong><p>Institute for Justice</p></div></li>
+                    <li><span class="year">2017–2022</span><div><strong>Researcher</strong><p>Institute for Justice</p></div></li>
                 </ul>
             </div>
         </section>
 
         <!-- Contact -->
         <section id="contact" class="contact">
-            <div class="wrap">
-                <h2>Have data that needs making sense of?</h2>
-                <p>I take on short- and long-term projects. Message me on LinkedIn or X.</p>
-                <!-- TODO: add an email address here if you want one public -->
-                <div class="actions">
-                    <a class="button" href="https://www.linkedin.com/in/kathy-sanchez-/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
-                    <a class="button button-quiet" href="https://x.com/gkathysanchez" target="_blank" rel="noopener noreferrer">Find me on X</a>
+            <div class="wrap contact-layout">
+                <div class="contact-intro">
+                    <h2>Have data that needs making sense of?</h2>
+                    <p>I take on short- and long-term projects. Send me a message, or reach me on <a href="https://www.linkedin.com/in/kathy-sanchez-/" target="_blank" rel="noopener noreferrer">LinkedIn</a> or <a href="https://x.com/gkathysanchez" target="_blank" rel="noopener noreferrer">X</a>.</p>
                 </div>
+                <!-- Messages are delivered by Web3Forms (web3forms.com). Replace YOUR_ACCESS_KEY with the key they email you. -->
+                <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="0cbbbf08-83c0-486f-ade3-24fac17b2275">
+                    <input type="hidden" name="subject" value="New message from kathysanchez.github.io">
+                    <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="field">
+                        <label for="cf-name">Name</label>
+                        <input id="cf-name" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-email">Email</label>
+                        <input id="cf-email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="field field-wide">
+                        <label for="cf-message">Message</label>
+                        <textarea id="cf-message" name="message" rows="3" required></textarea>
+                    </div>
+                    <div class="field-wide form-submit">
+                        <button class="button" type="submit">Send message</button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
             </div>
         </section>
 
@@ -188,5 +207,6 @@
         </div>
     </footer>
     <script src="nav.js" defer></script>
+    <script src="contact.js" defer></script>
 </body>
 </html>
